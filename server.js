@@ -12,6 +12,7 @@ app.use(express.json());
 
 // ---- "Database" tối giản: đọc/ghi 1 file JSON trên server ----
 function readDb() {
+  fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
   if (!fs.existsSync(DB_FILE)) {
     fs.writeFileSync(DB_FILE, JSON.stringify([]));
   }
